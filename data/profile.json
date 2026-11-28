@@ -8,14 +8,17 @@
     "bow",
     "partyhat",
     "scarf",
-    "roundglasses"
+    "roundglasses",
+    "helmet",
+    "farm"
   ],
-  "spent": 1660,
+  "spent": 2010,
   "seenBadges": [
     "liftoff",
     "explorer",
     "q100",
     "q500",
+    "q1000",
     "perfect",
     "mission",
     "noblanks",
@@ -26,15 +29,15 @@
   "seenStage": 4,
   "pet": {
     "equipped": {
-      "bg": "moon",
-      "head": "crown",
+      "bg": "farm",
+      "head": "helmet",
       "face": "roundglasses",
       "neck": "cape"
     },
     "species": "spudnik",
     "name": "King Chips 👑🍟"
   },
-  "updatedAt": "2026-11-28T23:25:20.940Z",
+  "updatedAt": "2026-11-28T23:39:30.906Z",
   "theme": "cosmic",
   "reported": []
 }
