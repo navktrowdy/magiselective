@@ -1,0 +1,435 @@
+{
+  "id": "2026-11-28T23-30-04-716Z-maths-mock",
+  "subject": "maths",
+  "mode": "mock",
+  "topicLabel": "",
+  "nickname": "Potalien",
+  "startedAt": "2026-11-28T23:30:04.716Z",
+  "finishedAt": "2026-11-28T23:39:30.855Z",
+  "durationSec": 566,
+  "limitSec": 2100,
+  "timeUp": false,
+  "score": 8,
+  "total": 35,
+  "byStrand": {
+    "Measurement and Geometry": {
+      "correct": 4,
+      "total": 17
+    },
+    "Data Interpretation": {
+      "correct": 1,
+      "total": 3
+    },
+    "Number and Algebra": {
+      "correct": 2,
+      "total": 9
+    },
+    "Statistics and Probability": {
+      "correct": 1,
+      "total": 3
+    },
+    "Problem Solving": {
+      "correct": 0,
+      "total": 3
+    }
+  },
+  "byTopic": {
+    "Time": {
+      "correct": 2,
+      "total": 2
+    },
+    "Mass": {
+      "correct": 1,
+      "total": 2
+    },
+    "Data Interpretation": {
+      "correct": 1,
+      "total": 3
+    },
+    "Addition and Subtraction": {
+      "correct": 2,
+      "total": 2
+    },
+    "Data": {
+      "correct": 1,
+      "total": 2
+    },
+    "2D Space": {
+      "correct": 0,
+      "total": 2
+    },
+    "Area": {
+      "correct": 1,
+      "total": 2
+    },
+    "Multiplication and Division": {
+      "correct": 0,
+      "total": 1
+    },
+    "Whole Numbers": {
+      "correct": 0,
+      "total": 1
+    },
+    "Perimeter": {
+      "correct": 0,
+      "total": 2
+    },
+    "Problem Solving": {
+      "correct": 0,
+      "total": 3
+    },
+    "Probability": {
+      "correct": 0,
+      "total": 1
+    },
+    "Fractions": {
+      "correct": 0,
+      "total": 1
+    },
+    "Angles": {
+      "correct": 0,
+      "total": 2
+    },
+    "Patterns": {
+      "correct": 0,
+      "total": 1
+    },
+    "Decimals": {
+      "correct": 0,
+      "total": 2
+    },
+    "Length": {
+      "correct": 0,
+      "total": 1
+    },
+    "3D Space": {
+      "correct": 0,
+      "total": 2
+    },
+    "Percentages": {
+      "correct": 0,
+      "total": 1
+    },
+    "Volume and Capacity": {
+      "correct": 0,
+      "total": 2
+    }
+  },
+  "items": [
+    {
+      "qid": "m34",
+      "topic": "Time",
+      "strand": "Measurement and Geometry",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 37,
+      "flagged": false
+    },
+    {
+      "qid": "m71",
+      "topic": "Mass",
+      "strand": "Measurement and Geometry",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 4,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:kthRow:3",
+      "topic": "Data Interpretation",
+      "strand": "Data Interpretation",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 40,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:change:3",
+      "topic": "Addition and Subtraction",
+      "strand": "Number and Algebra",
+      "chosen": 4,
+      "correct": true,
+      "timeSec": 124,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:endtime:5",
+      "topic": "Time",
+      "strand": "Measurement and Geometry",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 27,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:change:5",
+      "topic": "Addition and Subtraction",
+      "strand": "Number and Algebra",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 45,
+      "flagged": false
+    },
+    {
+      "qid": "m55",
+      "topic": "Data",
+      "strand": "Statistics and Probability",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 34,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:symFill:4",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 3,
+      "flagged": false
+    },
+    {
+      "qid": "m27",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": 4,
+      "correct": true,
+      "timeSec": 96,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:compassWalk:5",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 156,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:remrev:2",
+      "topic": "Multiplication and Division",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:cutPieces:6",
+      "topic": "Whole Numbers",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:lshape:1",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "m25",
+      "topic": "Perimeter",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:halfChain:3",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:outfits:5",
+      "topic": "Probability",
+      "strand": "Statistics and Probability",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:fracwhole:6",
+      "topic": "Fractions",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:angLine3:2",
+      "topic": "Angles",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:symEq:5",
+      "topic": "Patterns",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:priceRange:5",
+      "topic": "Decimals",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:iso:2",
+      "topic": "Angles",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:priceRange:3",
+      "topic": "Decimals",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:sumdiff:3",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:rectSquares:2",
+      "topic": "Perimeter",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:oppTravel:1",
+      "topic": "Length",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:pie:4",
+      "topic": "Data Interpretation",
+      "strand": "Data Interpretation",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:meanNew:3",
+      "topic": "Data",
+      "strand": "Statistics and Probability",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:cuboidPaint:6",
+      "topic": "3D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:pctOf:4",
+      "topic": "Percentages",
+      "strand": "Number and Algebra",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:containerMass:4",
+      "topic": "Mass",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:tank:3",
+      "topic": "Volume and Capacity",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:multRange:5",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "m70",
+      "topic": "Data Interpretation",
+      "strand": "Data Interpretation",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:cuboidPaint:5",
+      "topic": "3D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    },
+    {
+      "qid": "m33",
+      "topic": "Volume and Capacity",
+      "strand": "Measurement and Geometry",
+      "chosen": null,
+      "correct": false,
+      "timeSec": 0,
+      "flagged": false
+    }
+  ]
+}
