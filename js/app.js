@@ -874,7 +874,7 @@ function historyView() {
   $app.innerHTML = `<div class="card"><h1>🗂 Drill history</h1>
     <p class="muted">Open any finished drill to review every answer and its worked solution. Monthly exams are on the <a href="#/exams">Exams</a> page.</p>
     <div class="tabs">${tabs}</div>
-    ${drillCharts(f)}
+    ${(() => { try { return drillCharts(f) || '<p class="muted">📈 The performance chart appears here once this device has finished drills. On a different device, press Sync now in ⚙️ Settings first.</p>'; } catch (e) { return `<p class="warn">📈 The chart could not be drawn: ${esc(e.message)}</p>`; } })()}
     ${rs.length ? `<div class="drills">${rs.map(r => {
       const p = pct(r.score, r.total);
       const blanks = (r.items || []).filter(i => i.chosen === null).length;
