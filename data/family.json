@@ -1530,6 +1530,94 @@
    }
   },
   {
+   "id": "ext26-reading",
+   "name": "External test No. 26",
+   "date": "2026-11-19",
+   "subject": "reading",
+   "score": 22,
+   "total": 38,
+   "avg": 65.36,
+   "rank": 289,
+   "rankOf": 392,
+   "strands": {
+    "Narrative": [
+     62.5,
+     80.84
+    ],
+    "Word Meaning in Context": [
+     50.0,
+     42.51
+    ],
+    "Poetry": [
+     66.67,
+     63.56
+    ],
+    "Gapped Text": [
+     16.67,
+     44.82
+    ],
+    "Comparing Texts": [
+     80.0,
+     84.68
+    ]
+   },
+   "topics": {
+    "Figurative Language": [
+     2,
+     3
+    ],
+    "Main Idea": [
+     4,
+     6
+    ],
+    "Inference": [
+     3,
+     5
+    ],
+    "Vocabulary in Context": [
+     4,
+     8
+    ],
+    "Text Structure": [
+     1,
+     6
+    ],
+    "Comparing Texts": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "id": "ext26-writing",
+   "name": "External test No. 26: informal speech",
+   "date": "2026-11-19",
+   "subject": "writing",
+   "score": 15,
+   "total": 25,
+   "avg": null,
+   "rank": 279,
+   "rankOf": 392,
+   "title": "The disaster camp",
+   "rubric": {
+    "content": 2.25,
+    "form": 3,
+    "organising": 2.25,
+    "style": 2,
+    "sentences": 2,
+    "spelling": 1.5,
+    "punctuation": 1.5
+   },
+   "feedback": [
+    "Read the task type: this was a speech that conveys an emotion, not a recount.",
+    "Get to the main event quickly; most of the piece was lead-up.",
+    "Use more descriptive language and figurative devices to build tone and mood.",
+    "Watch spelling: writing, tomorrow, tournament, immediately, scared.",
+    "Fix run-on sentences; use full stops or semicolons between complete thoughts.",
+    "Capitalise days of the week (Monday, Saturday) and add commas after introductory phrases."
+   ]
+  },
+  {
    "id": "ext27-maths",
    "name": "External test No. 27",
    "date": "2026-11-26",
