@@ -30,14 +30,14 @@
   "pet": {
     "equipped": {
       "bg": "farm",
-      "head": "helmet",
+      "head": "crown",
       "face": "roundglasses",
       "neck": "cape"
     },
     "species": "spudnik",
     "name": "King Chips 👑🍟"
   },
-  "updatedAt": "2026-11-28T23:39:30.906Z",
+  "updatedAt": "2026-11-29T09:27:00.414Z",
   "theme": "cosmic",
   "reported": []
 }
