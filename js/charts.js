@@ -54,3 +54,32 @@ export function categoryChart(labels, series, { width = 640, height = 260 } = {}
   const legend = series.map(s => `<span class="lg"><i style="background:${s.color}"></i>${s.name}</span>`).join('');
   return `<svg viewBox="0 0 ${width} ${height}" class="chart" role="img" aria-label="Trial test trend">${grid}${xl}<text x="${width / 2}" y="${height - 1}" font-size="10" text-anchor="middle" fill="#888">Trial test numbers</text>${lines}</svg><div class="legend">${legend}</div>`;
 }
+
+/**
+ * Attempt-by-attempt line chart: x = attempt number (1, 2, 3…), y = score %.
+ * series: [{ name, color, points: [{ y, label }] }]. Each series shows its raw scores as faint dots
+ * and a bold rolling-average line (window `avg`). refs: [{ y, label, color }] draws dashed reference lines.
+ */
+export function attemptChart(series, { refs = [], avg = 5, width = 640, height = 260 } = {}) {
+  const n = Math.max(0, ...series.map(s => s.points.length));
+  if (!n) return '<p class="muted">No drills here yet.</p>';
+  const pad = { l: 38, r: 70, t: 14, b: 30 }; const W = width - pad.l - pad.r, H = height - pad.t - pad.b;
+  const x = i => pad.l + (n === 1 ? W / 2 : (i / (n - 1)) * W);
+  const y = v => pad.t + H - (Math.max(0, Math.min(100, v)) / 100) * H;
+  const grid = [0, 25, 50, 75, 100].map(v => `<line x1="${pad.l}" x2="${pad.l + W}" y1="${y(v)}" y2="${y(v)}" stroke="#e0e0e0"/><text x="${pad.l - 6}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#777">${v}%</text>`).join('');
+  const step = n <= 12 ? 1 : Math.ceil(n / 10);
+  const xl = Array.from({ length: n }, (_, i) => i).filter(i => i % step === 0 || i === n - 1)
+    .map(i => `<text x="${x(i)}" y="${height - 12}" font-size="10" text-anchor="middle" fill="#777">${i + 1}</text>`).join('') +
+    `<text x="${pad.l + W / 2}" y="${height - 1}" font-size="10" text-anchor="middle" fill="#999">attempt</text>`;
+  const roll = pts => pts.map((_, i) => { const w = pts.slice(Math.max(0, i - avg + 1), i + 1); return w.reduce((t, p) => t + p.y, 0) / w.length; });
+  const body = series.map(s => {
+    const dots = s.points.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="3.5" fill="${s.color}" fill-opacity=".35"><title>${s.name} #${i + 1}: ${Math.round(p.y)}% · ${p.label}</title></circle>`).join('');
+    const r = roll(s.points);
+    const line = s.points.length > 1 ? `<polyline points="${r.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+    return dots + line;
+  }).join('');
+  const refLines = refs.map(rf => `<line x1="${pad.l}" x2="${pad.l + W}" y1="${y(rf.y)}" y2="${y(rf.y)}" stroke="${rf.color || '#555'}" stroke-dasharray="6 4" stroke-width="1.5"/><text x="${pad.l + W + 4}" y="${y(rf.y) + 4}" font-size="10" fill="${rf.color || '#555'}">${rf.label}</text>`).join('');
+  const legend = series.map(s => `<span class="lg"><i style="background:${s.color}"></i>${s.name}</span>`).join('') +
+    `<span class="lg muted">dots = each drill · line = average of last ${avg}${refs.length ? ' · dashed = latest external test' : ''}</span>`;
+  return `<svg viewBox="0 0 ${width} ${height}" class="chart" role="img" aria-label="Score for each attempt">${grid}${refLines}${xl}${body}</svg><div class="legend">${legend}</div>`;
+}

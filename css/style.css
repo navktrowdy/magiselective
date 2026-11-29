@@ -359,3 +359,9 @@ nav .brand { letter-spacing: -.01em; }
 .coach textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line, #ccc); }
 .coach .cleft { font-size: .85em; }
 .chip.warnchip { background: #fbe1da; color: #a8432e; }
+/* 📈 drill performance charts */
+.drillcharts { display: grid; gap: 12px; margin: 12px 0 18px; }
+.drillchart { border: 1px solid var(--line, #e6ddd0); border-radius: 14px; padding: 12px 14px; }
+.drillchart h3 { margin: 0 0 6px; }
+.drillchart .trend { margin: 6px 0; padding-left: 18px; }
+.small { font-size: .85em; }
