@@ -1,7 +1,7 @@
 // Question bank access, test assembly and progress analytics.
 
 import { PACK, SUBJECTS, TOPIC_STRANDS, BANKS, WRITING_TASKS } from './pack.js';
-import { BASELINE } from './family.js';
+import { BASELINE, TEST_MIX } from './family.js';
 import { getResults, getProfile, saveProfile } from './store.js';
 import { balance } from './balance.js';
 import { allGenerated, fromId } from './gen/index.js';
@@ -84,8 +84,8 @@ const isMistake = (id, last, stuck) => last.get(id) === false || stuck.has(id);
 const leastSeenFirst = (qs, seen) => shuffle(qs).sort((a, b) => (seen.get(a.id) || 0) - (seen.get(b.id) || 0));
 
 /** Pick n questions covering every strand, spread across topics, preferring unseen ones. */
-function stratifiedPick(pool, n, seen) {
-  if (pool.length <= n) return leastSeenFirst(pool, seen);
+function stratifiedPick(pool, n, seen, order = qs => leastSeenFirst(qs, seen)) {
+  if (pool.length <= n) return order(pool);
   const byStrand = new Map();
   for (const q of pool) { if (!byStrand.has(q.strand)) byStrand.set(q.strand, []); byStrand.get(q.strand).push(q); }
   const strands = [...byStrand.keys()];
@@ -102,7 +102,7 @@ function stratifiedPick(pool, n, seen) {
   for (const s of strands) {
     // round-robin across topics inside the strand
     const byTopic = new Map();
-    for (const q of leastSeenFirst(byStrand.get(s), seen)) { if (!byTopic.has(q.topic)) byTopic.set(q.topic, []); byTopic.get(q.topic).push(q); }
+    for (const q of order(byStrand.get(s))) { if (!byTopic.has(q.topic)) byTopic.set(q.topic, []); byTopic.get(q.topic).push(q); }
     const queues = shuffle([...byTopic.values()]);
     let need = Math.min(alloc.get(s), byStrand.get(s).length);
     while (need > 0) {
@@ -138,7 +138,44 @@ export function buildTest(subject, mode, opts = {}) {
     return examOrder(stratifiedPick(pool, count, seen)).map(q => q.id);
   }
   const n = SUBJECTS[subject][mode].questions;
+  if (TEST_MIX.enabled !== false) return examPick(subject, pool, n).map(q => q.id);
   return examOrder(stratifiedPick(pool, n, seen)).map(q => q.id);
+}
+
+// ---------- exam mode (full tests and minis) ----------
+// Mirrors the external tests: no easy questions, mostly hard ones, question TYPES she has seen least
+// first, at most one question per type, and fresh numbers for generated types (never an exact repeat).
+const typeKey = id => (id.startsWith('g:') ? id.split(':').slice(0, 3).join(':') : id);
+function examPick(subject, pool, n) {
+  const minDiff = TEST_MIX.minDiff ?? 2, hardShare = TEST_MIX.hardShare ?? 0.6;
+  const results = getResults(); const used = new Set(); const seenT = new Map();
+  for (const r of results) for (const it of r.items || []) { used.add(it.qid); seenT.set(typeKey(it.qid), (seenT.get(typeKey(it.qid)) || 0) + 1); }
+  const byType = new Map();
+  for (const q of shuffle(pool.filter(q => (q.diff || 2) >= minDiff))) if (!byType.has(typeKey(q.id))) byType.set(typeKey(q.id), q);
+  const cands = [...byType.values()];
+  if (cands.length < n) return examOrder(stratifiedPick(pool, n, questionHistory().seen));
+  const hard = q => (q.diff || 2) === 3;
+  const score = q => (seenT.get(typeKey(q.id)) || 0) + (hard(q) ? 0 : 1) + Math.random() * 1.5;
+  const order = qs => qs.map(q => [q, score(q)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  let picked = stratifiedPick(cands, n, null, order);
+  // top up the share of hard questions, swapping within the same strand
+  let need = Math.ceil(hardShare * n) - picked.filter(hard).length;
+  if (need > 0) {
+    const ids = new Set(picked.map(q => q.id));
+    const spare = order(cands.filter(q => hard(q) && !ids.has(q.id)));
+    for (const q of [...picked].filter(q => !hard(q)).sort((a, b) => (seenT.get(typeKey(b.id)) || 0) - (seenT.get(typeKey(a.id)) || 0))) {
+      if (need <= 0) break;
+      const i = spare.findIndex(x => x.strand === q.strand); if (i < 0) continue;
+      picked[picked.indexOf(q)] = spare.splice(i, 1)[0]; need--;
+    }
+  }
+  // fresh numbers for generated types
+  picked = picked.map(q => {
+    if (!q.id.startsWith('g:')) return q;
+    for (let t = 0; t < 20; t++) { const id = `${typeKey(q.id)}:${1000 + Math.floor(Math.random() * 90000)}`; if (used.has(id)) continue; const x = getQuestion(id); if (x) return x; }
+    return q;
+  });
+  return examOrder(picked);
 }
 
 function stratifiedPickTopics(pool, n, seen) {

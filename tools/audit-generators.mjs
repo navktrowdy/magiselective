@@ -221,6 +221,41 @@ const S = {
   areaChange: q => { const u = +q.match(/increased by (\d+)%/)[1], d = +q.match(/decreased by (\d+)%/)[1]; return (100 + u) * (100 - d) / 100; },
   avgCount: q => { const [, A, ta] = q.match(/term, (\w+) spent (\d+) minutes/), [, B, tb] = q.match(/and (\w+) spent (\d+) minutes\./); const la = +q.match(new RegExp(`${A}'s \\w+ were (\\d+) minutes`))[1], lb = +q.match(new RegExp(`${B}'s were (\\d+) minutes`))[1];
     const na = ta / la, nb = tb / lb; return ['eq', `${na > nb ? A : B}, ${Math.abs(na - nb)} more`]; },
+  // ---- visualGen (numbers are read back out of the SVG) ----
+  pieTotal: (q, o, h) => { const L = [...h.matchAll(/<text class="plabel" data-i="\d"[^>]*><tspan[^>]*>([^<]+)<\/tspan>(?:<tspan class="pval"[^>]*>([^<]+)<\/tspan>)?<\/text>/g)].map(m => ({ name: m[1], val: m[2] }));
+    const [, both, n1, n2] = q.match(/(\d+) students chose (\w+) or (\w+)\./); const count = L.find(x => x.val && !x.val.endsWith('%')); const other = L.find(x => (x.name === n1 || x.name === n2) && x !== count);
+    const N = (+both - +count.val) * 100 / parseFloat(other.val); if (/How many students took part/.test(q)) return N;
+    const pcts = L.filter(x => x.val && x.val.endsWith('%')).reduce((t, x) => t + parseFloat(x.val), 0); return N * (100 - pcts - +count.val / N * 100) / 100; },
+  barShare: (q, o, h) => { const top = Math.max(...[...h.matchAll(/class="axis"[^>]*>(\d+)</g)].map(m => +m[1])); const v = {};
+    for (const m of h.matchAll(/class="gbar s(\d)" data-m="(\d)" x="[\d.]+" y="[\d.]+" width="[\d.]+" height="([\d.]+)"/g)) (v[m[2]] ??= [])[+m[1]] = Math.round(+m[3] * top / 180);
+    const t12 = [...h.matchAll(/font-size="12">([^<]+)</g)].map(m => m[1]); const months = t12.slice(0, 5), series = t12.slice(5, 8); const tot = si => Object.values(v).reduce((t, row) => t + row[si], 0);
+    let m = q.match(/percentage of all the (\w+) sales happened in (\w+)/); if (m) { const si = series.indexOf(m[1]); return Math.round(100 * v[months.indexOf(m[2])][si] / tot(si)); }
+    m = q.match(/how many more (\w+) than (\w+) were sold/); if (m) return tot(series.indexOf(m[1])) - tot(series.indexOf(m[2]));
+    const sums = months.map((_, i) => v[i].reduce((a, b) => a + b, 0)); return ['eq', months[sums.indexOf(Math.max(...sums))]]; },
+  ageGraph: (q, o, h) => { const [, A, B] = q.match(/shows (\w+)'s age and (\w+)'s age/); const pts = [...h.matchAll(/class="pt" cx="([\d.]+)" cy="([\d.]+)"/g)].map(m => [(+m[1] - 34) / 13, (224 - +m[2]) / 13]);
+    const ok = st => pts.every(([x, y]) => { const age = n => (n === A ? x : y); let m = st.match(/^(\w+) is (\d+) years (older|younger) than (\w+)\.$/); if (m) return m[3] === 'older' ? age(m[1]) - age(m[4]) === +m[2] : age(m[4]) - age(m[1]) === +m[2];
+      m = st.match(/^(\w+) is (twice|half) as old as (\w+)\.$/); return m[2] === 'twice' ? age(m[1]) === 2 * age(m[3]) : 2 * age(m[1]) === age(m[3]); });
+    const t = o.filter(ok); return ['eq', t.length === 1 ? t[0] : `${t.length} true statements`]; },
+  numLine: (q, o, h) => { const a1 = +h.match(/class="arr1" data-from="-?\d+" data-to="(-?\d+)"/)[1], c = +h.match(/class="arr2" data-from="-?\d+" data-to="(-?\d+)"/)[1];
+    const t = o.filter(x => { const m = x.replace(/−/g, '-').match(/^(-?\d+) ([+-]) (\d+) = (-?\d+)$/); const b = (m[2] === '+' ? 1 : -1) * +m[3]; return +m[1] === a1 && +m[1] + b === c && +m[4] === c; });
+    return ['eq', t.length === 1 ? t[0] : `${t.length} matches`]; },
+  routeSpeed: (q, o, h) => { const d = [...h.matchAll(/class="leg"[^>]*>(\d+) km</g)].reduce((t, m) => t + +m[1], 0); const T = [...q.matchAll(/\((\d+) minutes\)/g)].reduce((t, m) => t + +m[1], 0); return d / (T / 60); },
+  quadArea: (q, o, h) => { const g = k => +h.match(new RegExp(`data-dim="${k}"[^>]*>(\\d+) cm<`))[1]; const H = g('h'), W = g('w'), P = g('p'), Q = g('q');
+    return P * H - P * (H - Q) / 2 - (P - W) * Q / 2; },
+  sevenSeg: q => { const n = { 0: 6, 1: 2, 2: 5, 3: 5, 4: 4, 5: 5, 6: 6, 7: 3, 8: 7, 9: 6 }; const c = s => [...s].reduce((t, d) => t + n[d], 0);
+    const m = q.match(/display shows (\d{4}).*changes to (\d{4})/); return m ? c(m[2]) - c(m[1]) : c(q.match(/to show (\d{4})/)[1]); },
+  quiltGrid: (q, o, h) => { const g = [[], [], [], []]; for (const m of h.matchAll(/class="qn" data-r="(\d)" data-c="(\d)"[^>]*>(\d+)</g)) g[+m[1]][+m[2]] = +m[3];
+    const top = g[0], bot = g[3]; const k = top[1] - 2 * top[0]; const doubling = [0, 3].every(r => [1, 2, 3].every(c => g[r][c] === 2 * g[r][c - 1] + k));
+    const fill = r => { const row = [g[r][0]]; const d0 = top[1] - top[0], d3 = bot[1] - bot[0]; for (let c = 1; c < 4; c++) row.push(doubling ? 2 * row[c - 1] + k : row[c - 1] + d0 + r * (d3 - d0) / 3); if (row[3] !== g[r][3]) throw new Error('rule does not fit visible corner'); return row; };
+    const r1 = fill(1), r2 = fill(2); return r1[1] + r1[2] + r2[1] + r2[2]; },
+  lightSwitch: (q, o) => { const sw = {}; for (const m of q.matchAll(/Switch (\d) changes lights ([\d, ]+?)(?= •| ?The goal| Switch|$)/g)) sw[m[1]] = m[2].split(',').map(x => +x.trim());
+    const off = q.match(/for lights? ([\d and]+?) to be off/)[1].split(' and ').map(Number); const not = /will NOT do this/.test(q);
+    const works = opt => { const ch = { 1: 0, 2: 0, 3: 0, 4: 0 }; for (const m of opt.matchAll(/Switch (\d)/g)) for (const b of sw[m[1]]) ch[b]++; return [1, 2, 3, 4].every(b => (ch[b] % 2 === 1) === off.includes(b)); };
+    const t = o.filter(x => works(x) !== not); return ['eq', t.length === 1 ? t[0] : `${t.length} fit`]; },
+  vennSurvey: q => { const total = +q.match(/All (\d+) students/)[1]; const [, X_, X] = q.match(/• (\d+) students did (\w+)\./); const zOnly = +q.match(/(\d+) students did only/)[1];
+    const yz = +q.match(/(\d+) students did \w+ and \w+ but not/)[1], all3 = +q.match(/(\d+) students did all three/)[1], Y_ = +q.match(/(\d+) students did \w+ altogether/)[1];
+    const more1 = +q.match(/(\d+) students did more than one/)[1], dif = +q.match(/(\d+) more students did/)[1]; const Z_ = +X_ - dif; const xz = Z_ - zOnly - yz - all3, xy = more1 - all3 - yz - xz;
+    const union = +X_ + Y_ + Z_ - (xy + all3) - (xz + all3) - (yz + all3) + all3; return total - union; },
   robotTurns: q => { const D = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west']; let deg = D.indexOf(q.match(/is facing (\S+?)\. It makes/)[1]) * 45;
     const cw = +q.match(/(\d+) quarter-turns clockwise/)[1], acw = +q.match(/(\d+) quarter-turns anticlockwise/)[1]; for (let i = 0; i < cw; i++) deg += 90; for (let i = 0; i < acw; i++) deg -= 90; return ['eq', D[((deg % 360) + 360) % 360 / 45]]; },
 };
