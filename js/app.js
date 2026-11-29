@@ -10,7 +10,7 @@ import {
   buildTest, getQuestion, passages, writingTasks, letter, scoreItems, topicMastery, weakTopics,
   topicsFor, mistakesCount, isReported, reportQuestion,
 } from './bank.js';
-import { lineChart } from './charts.js';
+import { lineChart, attemptChart } from './charts.js';
 import { parentView } from './parent.js';
 import { esc, pct, fmtTime, fmtDate, todayStr, toast, applyTheme } from './util.js';
 import { adoptView, petView, skillsView, examsView, petWidget, celebrate, progressNow } from './views.js';
@@ -846,6 +846,27 @@ function writingResult(r) {
 // =====================================================================
 // History, concepts, settings
 // =====================================================================
+// 📈 Drill performance: score for every attempt in order, with a rolling average and the latest external result.
+const SUBJ_COLORS = { maths: '#1e88e5', thinking: '#8e24aa', reading: '#43a047', writing: '#fb8c00' };
+function drillCharts(f) {
+  const all = store.getResults().filter(r => r.mode !== 'exam' && (r.total || 0) > 0)
+    .filter(r => (r.items || []).filter(i => i.chosen === null).length <= (r.total || 0) / 2) // leave out abandoned attempts
+    .sort((a, b) => a.finishedAt.localeCompare(b.finishedAt));
+  const subjects = (f === 'all' ? SUBJECT_ORDER : [f]).filter(sj => all.some(r => r.subject === sj));
+  if (!subjects.length) return '';
+  const pts = rs => rs.map(r => ({ y: pct(r.score, r.total), label: `${MODE_LABEL[r.mode]}${r.topicLabel ? ` (${r.topicLabel})` : ''}, ${r.score}/${r.total}, ${fmtDate(r.finishedAt)}` }));
+  const series = pred => subjects.map(sj => ({ name: subjName(sj), color: SUBJ_COLORS[sj], points: pts(all.filter(r => r.subject === sj && pred(r))) })).filter(s => s.points.length);
+  const timed = series(r => r.mode !== 'practice' || r.subject === 'writing'), practice = series(r => r.mode === 'practice' && r.subject !== 'writing');
+  const ext = sj => [...EXTERNAL_TESTS].filter(e => e.subject === sj).sort((a, b) => a.date.localeCompare(b.date)).pop();
+  const refs = f === 'all' ? [] : subjects.map(sj => ext(sj)).filter(Boolean).map(e => ({ y: pct(e.score, e.total), label: `ext ${pct(e.score, e.total)}%`, color: '#c62828' }));
+  const trend = s => { if (s.points.length < 6) return ''; const k = Math.min(5, Math.floor(s.points.length / 2)); const a = s.points.slice(0, k), b = s.points.slice(-k); const av = x => Math.round(x.reduce((t, p) => t + p.y, 0) / x.length); const d = av(b) - av(a);
+    return `<li><b>${s.name}</b>: first ${k} average ${av(a)}% → last ${k} average <b>${av(b)}%</b> (${d >= 0 ? '+' : ''}${d} points)</li>`; };
+  const box = (title, ss, note, withRefs) => ss.length ? `<div class="drillchart"><h3>${title}</h3>${attemptChart(ss, { refs: withRefs ? refs : [] })}${ss.some(s => s.points.length >= 6) ? `<ul class="trend">${ss.map(trend).join('')}</ul>` : ''}<p class="muted small">${note}</p></div>` : '';
+  return `<div class="drillcharts">
+    ${box('📈 Timed tests (mini and full)', timed, 'Exam-like conditions. Compare the line with the dashed external result: the closer they are, the better the app is preparing her.', true)}
+    ${box('🎯 Practice drills', practice, 'Untimed practice on chosen topics. Short drills jump around, so watch the average line, not single dots.', false)}
+  </div>`;
+}
 function historyView() {
   const f = new URLSearchParams(location.hash.split('?')[1] || '').get('s') || 'all';
   const rs = [...store.getResults()].reverse().filter(r => r.mode !== 'exam' && (f === 'all' || r.subject === f));
@@ -853,6 +874,7 @@ function historyView() {
   $app.innerHTML = `<div class="card"><h1>🗂 Drill history</h1>
     <p class="muted">Open any finished drill to review every answer and its worked solution. Monthly exams are on the <a href="#/exams">Exams</a> page.</p>
     <div class="tabs">${tabs}</div>
+    ${drillCharts(f)}
     ${rs.length ? `<div class="drills">${rs.map(r => {
       const p = pct(r.score, r.total);
       const blanks = (r.items || []).filter(i => i.chosen === null).length;
