@@ -1,0 +1,145 @@
+{
+  "id": "2026-11-29T09-25-26-079Z-maths-practice",
+  "subject": "maths",
+  "mode": "practice",
+  "topicLabel": "Mistakes re-try",
+  "nickname": "Potalien",
+  "startedAt": "2026-11-29T09:25:26.080Z",
+  "finishedAt": "2026-11-29T09:37:12.330Z",
+  "durationSec": 706,
+  "limitSec": null,
+  "timeUp": false,
+  "score": 1,
+  "total": 9,
+  "byStrand": {
+    "Data Interpretation": {
+      "correct": 0,
+      "total": 1
+    },
+    "Measurement and Geometry": {
+      "correct": 0,
+      "total": 6
+    },
+    "Problem Solving": {
+      "correct": 1,
+      "total": 1
+    },
+    "Number and Algebra": {
+      "correct": 0,
+      "total": 1
+    }
+  },
+  "byTopic": {
+    "Data Interpretation": {
+      "correct": 0,
+      "total": 1
+    },
+    "2D Space": {
+      "correct": 0,
+      "total": 2
+    },
+    "Problem Solving": {
+      "correct": 1,
+      "total": 1
+    },
+    "Percentages": {
+      "correct": 0,
+      "total": 1
+    },
+    "Mass": {
+      "correct": 0,
+      "total": 1
+    },
+    "Area": {
+      "correct": 0,
+      "total": 2
+    },
+    "Length": {
+      "correct": 0,
+      "total": 1
+    }
+  },
+  "items": [
+    {
+      "qid": "m66",
+      "topic": "Data Interpretation",
+      "strand": "Data Interpretation",
+      "chosen": 3,
+      "correct": false,
+      "timeSec": 71,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:quadVenn:4",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": 1,
+      "correct": false,
+      "timeSec": 11,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:multRange:5",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 5,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:pctOf:2",
+      "topic": "Percentages",
+      "strand": "Number and Algebra",
+      "chosen": 4,
+      "correct": false,
+      "timeSec": 97,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:coord:3",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 84,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:containerMass:3",
+      "topic": "Mass",
+      "strand": "Measurement and Geometry",
+      "chosen": 4,
+      "correct": false,
+      "timeSec": 30,
+      "flagged": false
+    },
+    {
+      "qid": "m29",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": 1,
+      "correct": false,
+      "timeSec": 11,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:oppTravel:4",
+      "topic": "Length",
+      "strand": "Measurement and Geometry",
+      "chosen": 3,
+      "correct": false,
+      "timeSec": 6,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:pinwheel:6",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": 0,
+      "correct": false,
+      "timeSec": 257,
+      "flagged": false
+    }
+  ]
+}
