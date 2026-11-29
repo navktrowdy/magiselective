@@ -107,21 +107,19 @@ function weeklyPlan(days) {
     Sat: [W],
     Sun: [T(rot, 'mock', `Full ${subjName(rot)} test (${testMins(rot, 'mock')} min)`, 45)],
   };
-  else if (phase === 'Build') plan = {
-    Mon: [P('maths', wm[0], `Maths: ${wm[0]}`, 25)],
-    Tue: [P('thinking', wt[0], `Thinking: ${wt[0]}`, 25)],
-    Fri: [P(alt ? 'maths' : 'thinking', 'mistakes', `Re-try ${alt ? 'Maths' : 'Thinking'} mistakes`, 15)],
-    Sat: [alt ? W : P('reading', 'all', 'Reading: 1 text + 1 multi-part set', 30)],
-    Sun: [T(rot, 'mock', `Full ${subjName(rot)} test (${testMins(rot, 'mock')} min)`, 45)],
-  };
-  else plan = {
-    Mon: [P('maths', wm[0], `Maths: ${wm[0]} (untimed, 10 Qs)`, 25)],
-    Tue: [P('thinking', wt[0], `Thinking: ${wt[0]} (untimed, 10 Qs)`, 25)],
-    Fri: [alt ? P('reading', 'Word Meaning in Context', 'Word meaning set', 15) : P('maths', wm[2] || 'mistakes', `Maths quick 5: ${wm[2] || 'mistakes'}`, 15)],
-    Sat: [alt ? W : P('maths', wm[1] || 'focus', `Maths: ${wm[1] || 'weak topics'}`, 30)],
-    Sun: alt ? [T('thinking', 'mini', 'Thinking mini mock', 15), T('reading', 'mini', 'Reading mini mock', 20)]
-      : [T('maths', 'mini', 'Maths mini mock', 15), P('thinking', 'mistakes', 'Re-try Thinking mistakes', 20)],
-  };
+  else { // Foundation and Build: balanced week (Maths ×2, Reading ×2, Thinking ×2, Writing + rewrite)
+    const readA = alt ? ['Gapped Text', 'Reading: gapped-text set (put the sentences back)'] : ['Narrative', 'Reading: story text (ask "what does the character want or hide?")'];
+    const readB = alt ? ['Narrative', 'Reading: story text'] : ['Gapped Text', 'Reading: gapped-text set'];
+    plan = {
+      Mon: [P('maths', wm[0] || 'focus', `Maths: ${wm[0] || 'weak topics'}`, 15), P('thinking', wt[0] || 'focus', `Thinking: ${wt[0] || 'weak topics'} (a few Qs)`, 10)],
+      Tue: [P('reading', readA[0], readA[1], 25)],
+      Fri: [P('reading', readB[0], readB[1], 15)],
+      Sat: [{ ...W, label: 'Timed writing (30 min) + AI or self-mark' }],
+      Sun: phase === 'Build'
+        ? [T(rot, 'mock', `Full ${subjName(rot)} test (${testMins(rot, 'mock')} min)`, 40), { ...W, label: 'Rewrite your weakest paragraph from Saturday', mins: 5 }]
+        : [T('maths', 'mini', 'Maths mini mock (exam mode)', 15), T('thinking', 'mini', 'Thinking mini mock (exam mode)', 15), { ...W, label: 'Rewrite your weakest paragraph from Saturday', mins: 10 }],
+    };
+  }
   return Object.keys(ROUTINE).map(d => [d, ROUTINE[d].mins ? (plan[d] || []) : REST_CS]);
 }
 
@@ -422,6 +420,13 @@ function renderQuestion() {
   document.getElementById('end').onclick = () => (practice ? finishSession() : confirmFinish());
 }
 
+// Nudge when she answers several timed questions in a row too quickly (under 20 s each was only 35% right).
+function slowDownCheck(qid) {
+  if (!session.limitSec || session.answers[qid] === undefined || session.fastChecked?.[qid]) return;
+  (session.fastChecked ||= {})[qid] = true;
+  session.fastRun = (session.qTime[qid] || 0) < 20 ? (session.fastRun || 0) + 1 : 0;
+  if (session.fastRun >= 3) { session.fastRun = 0; toast('🐢 Three quick answers in a row! Slow down: re-read the question and check the picture before choosing.', 'warn'); }
+}
 function choose(i) {
   const qid = session.qids[session.current];
   if (session.mode === 'practice' && session.checked[qid]) return;
@@ -434,7 +439,7 @@ function check() {
 }
 function go(i) {
   if (i < 0 || i >= session.qids.length) return;
-  tickQTime(); session.current = i; persist(); renderQuestion();
+  tickQTime(); slowDownCheck(session.qids[session.current]); session.current = i; persist(); renderQuestion();
   document.querySelector('.qpanel')?.scrollIntoView({ block: 'start' });
 }
 function confirmFinish() {

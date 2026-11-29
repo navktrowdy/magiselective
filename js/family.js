@@ -26,6 +26,8 @@ export const EXTERNAL_TESTS = data.externalTests || [];
 export const TRIALS = data.trials || [];
 // Optional per-test time change in minutes, e.g. { maths: { mock: -5 } } for challenge timing.
 export const TIME_ADJUST = data.timeAdjust || {};
+// Exam mode for full tests and minis (Maths and Thinking). Set { "enabled": false } in family.json to turn it off.
+export const TEST_MIX = { enabled: true, minDiff: 2, hardShare: 0.6, ...(data.testMix || {}) };
 export const WRITING_RECURRING = data.writingRecurring || [];
 export const PLAN_NOTE = data.planNote || 'Fits around school and activities. Skip a day if homework is heavy; your Potalien will understand 💛';
 export const REST_NOTE = data.restNote || 'No app today. Enjoy the rest! 💪';
