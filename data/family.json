@@ -1528,6 +1528,160 @@
      4
     ]
    }
+  },
+  {
+   "id": "ext27-maths",
+   "name": "External test No. 27",
+   "date": "2026-11-26",
+   "subject": "maths",
+   "score": 14,
+   "total": 35,
+   "avg": 59.55,
+   "rank": 326,
+   "rankOf": 390,
+   "strands": {
+    "Number and Algebra": [
+     15.38,
+     58.86
+    ],
+    "Problem Solving": [
+     25.0,
+     55.32
+    ],
+    "Measurement and Geometry": [
+     72.73,
+     58.95
+    ],
+    "Statistics and Probability": [
+     50.0,
+     62.22
+    ],
+    "Data Interpretation": [
+     0.0,
+     75.9
+    ]
+   },
+   "topics": {
+    "Whole Numbers": [
+     0,
+     5
+    ],
+    "Problem Solving": [
+     1,
+     4
+    ],
+    "2D Space": [
+     2,
+     2
+    ],
+    "Data": [
+     2,
+     5
+    ],
+    "Time": [
+     0,
+     1
+    ],
+    "Perimeter": [
+     1,
+     2
+    ],
+    "Angles": [
+     2,
+     2
+    ],
+    "Percentages": [
+     2,
+     4
+    ],
+    "Area": [
+     1,
+     2
+    ],
+    "3D Space": [
+     1,
+     1
+    ],
+    "Fractions": [
+     0,
+     2
+    ],
+    "Probability": [
+     1,
+     1
+    ],
+    "Multiplication and Division": [
+     0,
+     1
+    ],
+    "Volume and Capacity": [
+     1,
+     1
+    ],
+    "Patterns": [
+     0,
+     1
+    ],
+    "Data Interpretation": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "ext27-thinking",
+   "name": "External test No. 27",
+   "date": "2026-11-26",
+   "subject": "thinking",
+   "score": 20,
+   "total": 40,
+   "avg": 60.09,
+   "rank": 294,
+   "rankOf": 389,
+   "strands": {
+    "Problem Solving": [
+     40.0,
+     48.17
+    ],
+    "Critical Thinking": [
+     60.0,
+     72.01
+    ]
+   },
+   "topics": {
+    "Finding Procedures": [
+     3,
+     8
+    ],
+    "Finding the Main Conclusion": [
+     4,
+     5
+    ],
+    "Matching Arguments": [
+     2,
+     3
+    ],
+    "Detecting Reasoning Error": [
+     2,
+     4
+    ],
+    "Relevant Selection": [
+     3,
+     6
+    ],
+    "Identifying Similarities and Patterns": [
+     2,
+     6
+    ],
+    "Identifying Inferences and Assumptions": [
+     2,
+     4
+    ],
+    "Applying Principles": [
+     2,
+     4
+    ]
+   }
   }
  ],
  "trials": [
