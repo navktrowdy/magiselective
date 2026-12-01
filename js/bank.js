@@ -143,27 +143,52 @@ export function buildTest(subject, mode, opts = {}) {
 }
 
 // ---------- exam mode (full tests and minis) ----------
-// Mirrors the external tests: no easy questions, mostly hard ones, question TYPES she has seen least
-// first, at most one question per type, and fresh numbers for generated types (never an exact repeat).
+// Mirrors the external tests: no easy questions, mostly hard ones, one question per type, fresh numbers
+// for generated types. It gets HARDER as she improves: a challenge level per subject (1–3) comes from her
+// last three timed tests, and each level raises the share of hard questions and leans more on the
+// question types she gets wrong most. Hand-written questions she has already answered are kept for
+// mistake re-tries, not exams, so an exam never repeats a question word for word unless the bank runs out.
 const typeKey = id => (id.startsWith('g:') ? id.split(':').slice(0, 3).join(':') : id);
+export const CHALLENGE = [
+  { level: 1, name: 'Level 1', hardShare: 0.6, weakWeight: 1 },
+  { level: 2, name: 'Level 2', hardShare: 0.75, weakWeight: 3 },
+  { level: 3, name: 'Level 3', hardShare: 0.9, weakWeight: 5 },
+];
+/** Challenge level for a subject from her last three timed tests (mini or full): <55% → 1, 55–69% → 2, 70%+ → 3. */
+export function challengeLevel(subject) {
+  const recent = getResults().filter(r => r.subject === subject && (r.mode === 'mock' || r.mode === 'mini') && r.total
+    && (r.items || []).filter(i => i.chosen === null).length <= r.total / 2).sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)).slice(-3);
+  if (!recent.length) return { ...CHALLENGE[0], avg: null };
+  const avg = Math.round(recent.reduce((t, r) => t + 100 * r.score / r.total, 0) / recent.length);
+  return { ...CHALLENGE[avg >= 70 ? 2 : avg >= 55 ? 1 : 0], avg, from: recent.length };
+}
 function examPick(subject, pool, n) {
-  const minDiff = TEST_MIX.minDiff ?? 2, hardShare = TEST_MIX.hardShare ?? 0.6;
-  const results = getResults(); const used = new Set(); const seenT = new Map();
-  for (const r of results) for (const it of r.items || []) { used.add(it.qid); seenT.set(typeKey(it.qid), (seenT.get(typeKey(it.qid)) || 0) + 1); }
+  const lvl = challengeLevel(subject);
+  const minDiff = TEST_MIX.minDiff ?? 2, hardShare = Math.max(TEST_MIX.hardShare ?? 0.6, lvl.hardShare);
+  const results = [...getResults()].sort((a, b) => (a.finishedAt || '').localeCompare(b.finishedAt || '')); const used = new Set(); const seenT = new Map(); const acc = new Map(); const lastRight = new Map();
+  for (const r of results) for (const it of r.items || []) {
+    used.add(it.qid); lastRight.set(it.qid, !!it.correct); const k = typeKey(it.qid); seenT.set(k, (seenT.get(k) || 0) + 1);
+    const a = acc.get(k) || [0, 0]; a[1]++; if (it.correct) a[0]++; acc.set(k, a);
+  }
   const byType = new Map();
   for (const q of shuffle(pool.filter(q => (q.diff || 2) >= minDiff))) if (!byType.has(typeKey(q.id))) byType.set(typeKey(q.id), q);
   const cands = [...byType.values()];
   if (cands.length < n) return examOrder(stratifiedPick(pool, n, questionHistory().seen));
   const hard = q => (q.diff || 2) === 3;
-  const score = q => (seenT.get(typeKey(q.id)) || 0) + (hard(q) ? 0 : 1) + Math.random() * 1.5;
+  const weakness = q => { const a = acc.get(typeKey(q.id)); return a ? 1 - a[0] / a[1] : 0.5; }; // 0 = always right, 1 = always wrong; unseen counts as 0.5
+  const score = q => {
+    const gen = q.id.startsWith('g:');
+    const seenPart = gen ? Math.min(seenT.get(typeKey(q.id)) || 0, 8) * 0.5 : (!used.has(q.id) ? 0 : lastRight.get(q.id) ? 12 : 4); // an exact repeat: only worth it if she got it wrong last time
+    return seenPart + (hard(q) ? 0 : 1) - lvl.weakWeight * weakness(q) + Math.random() * 1.5;
+  };
   const order = qs => qs.map(q => [q, score(q)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
   let picked = stratifiedPick(cands, n, null, order);
   // top up the share of hard questions, swapping within the same strand
   let need = Math.ceil(hardShare * n) - picked.filter(hard).length;
   if (need > 0) {
     const ids = new Set(picked.map(q => q.id));
-    const spare = order(cands.filter(q => hard(q) && !ids.has(q.id)));
-    for (const q of [...picked].filter(q => !hard(q)).sort((a, b) => (seenT.get(typeKey(b.id)) || 0) - (seenT.get(typeKey(a.id)) || 0))) {
+    const spare = order(cands.filter(q => hard(q) && !ids.has(q.id) && !(lastRight.get(q.id) && !q.id.startsWith('g:')))); // never top up with a repeat she already got right
+    for (const q of order(picked.filter(q => !hard(q))).reverse()) {
       if (need <= 0) break;
       const i = spare.findIndex(x => x.strand === q.strand); if (i < 0) continue;
       picked[picked.indexOf(q)] = spare.splice(i, 1)[0]; need--;
