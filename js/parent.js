@@ -2,7 +2,7 @@
 import { PACK, SUBJECTS, RUBRIC, RUBRIC_TOTAL } from './pack.js';
 import { BASELINE, EXTERNAL_TESTS, ROUTINE, WEEKLY_MINUTES } from './family.js';
 import * as store from './store.js';
-import { topicMastery, topicsFor, mistakesCount, unreportQuestion, getQuestion } from './bank.js';
+import { topicMastery, topicsFor, mistakesCount, unreportQuestion, getQuestion, challengeLevel } from './bank.js';
 import { allChats, getStuck, minutesToday, deleteChats } from './coach.js';
 import { computeProgress } from './pet.js';
 import { isBreakDay, breakOn, studyDaysUntil, addDays, daysBetween, today, nextBreak, fmtShort } from './breaks.js';
@@ -36,6 +36,8 @@ export function parentView() {
       ${reported.map(r => `<div class="reprow"><details class="rev wrong"><summary><span class="pill">${esc(r.q?.topic || '?')}</span> <code>${esc(r.key)}</code> <span class="muted">${fmtDate(r.at)}</span>${r.note ? ` · “${esc(r.note)}”` : ''}</summary>
         ${r.q ? `<div class="qtext">${r.q.q}</div><ol type="A">${r.q.opts.map((o, i) => `<li>${/<svg/.test(o) ? 'diagram' : esc(o)}${i === r.q.a ? ' <b>← marked correct</b>' : ''}</li>`).join('')}</ol><div class="exp">${r.q.exp}</div>` : '<p>Question no longer in the bank.</p>'}
         </details><button class="btn small" data-unreport="${esc(r.key)}">It's fine, bring it back</button></div>`).join('')}</div>` : ''}
+
+    ${challengeCard()}
 
     ${coachCard()}
 
@@ -125,3 +127,15 @@ function coachCard() {
 document.addEventListener('click', e => {
   if (e.target?.id === 'delchats' && confirm('Delete all coach chats saved on this computer?')) { deleteChats(); parentView(); }
 });
+
+// 🔥 Exam-mode challenge level (shown to parents only, not on her test screen).
+function challengeCard() {
+  const rows = ['maths', 'thinking'].map(sj => {
+    const L = challengeLevel(sj);
+    const next = L.level < 3 ? `${L.level === 1 ? '55' : '70'}% average over the last three timed tests` : 'top level';
+    return `<tr><td>${SUBJECTS[sj].icon} ${esc(SUBJECTS[sj].name)}</td><td><b>${L.level} of 3</b></td><td>${L.avg === null ? 'no timed tests yet' : `${L.avg}% (last ${L.from})`}</td><td>about ${Math.round(L.hardShare * 100)}% hard</td><td class="muted">${L.level < 3 ? `next level at ${next}` : next}</td></tr>`;
+  }).join('');
+  return `<div class="card"><h2>🔥 Exam-mode challenge level</h2>
+    <p class="muted">Full tests and minis get harder as her scores rise: more hard questions and more of the question types she finds hardest. She doesn't see this; it's only shown here.</p>
+    <table class="tbl"><thead><tr><th>Subject</th><th>Level</th><th>Recent timed average</th><th>Mix</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}

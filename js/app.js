@@ -7,7 +7,7 @@ import { activeBreak, nextBreak, lastEndedBreak, breakEndWithRecovery, breakOn, 
 const { TYPES: WTYPES, TYPE_FOR, TIME_PLAN, TECHNIQUES, VOCAB, VOCAB_TIP, TEST_FACTS } = WRITING_GUIDE;
 import * as store from './store.js';
 import {
-  buildTest, getQuestion, passages, challengeLevel, writingTasks, letter, scoreItems, topicMastery, weakTopics,
+  buildTest, getQuestion, passages, writingTasks, letter, scoreItems, topicMastery, weakTopics,
   topicsFor, mistakesCount, isReported, reportQuestion,
 } from './bank.js';
 import { lineChart, attemptChart } from './charts.js';
@@ -298,7 +298,6 @@ function testIntro(subj, mode) {
         <li>${subj === 'reading'
           ? `<b>${mode === 'mock' ? `${f.questions} questions` : '2 texts'} (${f.note}) · ${qids.length} marks · ${mins} minutes</b>${mode === 'mock' ? ` (same format as the real ${esc(PACK.name)})` : ''}`
           : `<b>${qids.length} questions · ${mins} minutes</b>${challenge ? ` · ⚡ challenge timing (the real test gives ${f.minutes} minutes)` : mode === 'mock' && qids.length === f.questions ? ` (same as the real ${esc(PACK.name)})` : ''}`}</li>
-        ${['maths', 'thinking'].includes(subj) ? (() => { const L = challengeLevel(subj); return `<li>🔥 <b>Challenge ${L.name} of 3</b>${L.avg !== null ? ` (your last ${L.from} timed test${L.from > 1 ? 's' : ''} averaged ${L.avg}%)` : ''}: about ${Math.round(L.hardShare * 100)}% hard questions${L.level > 1 ? ', with extra questions from the types you find hardest' : ''}. ${L.level < 3 ? `Average ${L.level === 1 ? '55' : '70'}% or more over your last three tests to reach Level ${L.level + 1}.` : 'Top level: keep it up!'}</li>`; })() : ''}
         <li>Covers every category: ${S.strands.join(', ')}${subj === 'reading' && mode === 'mini' ? ' (a few text types each time)' : ''}.</li>
         <li>You can move between questions and <b>flag</b> ones to come back to.</li>
         <li>There is <b>no penalty for wrong answers</b>, so never leave a question blank. Guess if time is running out!</li>
