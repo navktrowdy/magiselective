@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-01T07-32-52-152Z-reading-mock",
+  "subject": "reading",
+  "mode": "mock",
+  "topicLabel": "",
+  "nickname": "Potalien",
+  "startedAt": "2026-12-01T07:32:52.152Z",
+  "finishedAt": "2026-12-01T07:54:50.921Z",
+  "durationSec": 1319,
+  "limitSec": 2700,
+  "timeUp": false,
+  "score": 33,
+  "total": 38,
+  "byStrand": {
+    "Poetry": {
+      "correct": 5,
+      "total": 5
+    },
+    "Narrative": {
+      "correct": 6,
+      "total": 6
+    },
+    "Informational & Persuasive": {
+      "correct": 3,
+      "total": 3
+    },
+    "Word Meaning in Context": {
+      "correct": 6,
+      "total": 8
+    },
+    "Gapped Text": {
+      "correct": 4,
+      "total": 6
+    },
+    "Comparing Texts": {
+      "correct": 9,
+      "total": 10
+    }
+  },
+  "byTopic": {
+    "Figurative Language": {
+      "correct": 3,
+      "total": 3
+    },
+    "Inference": {
+      "correct": 5,
+      "total": 5
+    },
+    "Main Idea": {
+      "correct": 2,
+      "total": 2
+    },
+    "Author's Purpose and Tone": {
+      "correct": 1,
+      "total": 1
+    },
+    "Character and Theme": {
+      "correct": 2,
+      "total": 2
+    },
+    "Vocabulary in Context": {
+      "correct": 7,
+      "total": 9
+    },
+    "Text Structure": {
+      "correct": 4,
+      "total": 6
+    },
+    "Comparing Texts": {
+      "correct": 9,
+      "total": 10
+    }
+  },
+  "items": [
+    {
+      "qid": "r2q1",
+      "topic": "Figurative Language",
+      "strand": "Poetry",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 139,
+      "flagged": false
+    },
+    {
+      "qid": "r2q2",
+      "topic": "Inference",
+      "strand": "Poetry",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 13,
+      "flagged": false
+    },
+    {
+      "qid": "r2q3",
+      "topic": "Main Idea",
+      "strand": "Poetry",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 4,
+      "flagged": false
+    },
+    {
+      "qid": "r2q4",
+      "topic": "Author's Purpose and Tone",
+      "strand": "Poetry",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 26,
+      "flagged": false
+    },
+    {
+      "qid": "r2q5",
+      "topic": "Figurative Language",
+      "strand": "Poetry",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 14,
+      "flagged": false
+    },
+    {
+      "qid": "r1q1",
+      "topic": "Inference",
+      "strand": "Narrative",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 129,
+      "flagged": false
+    },
+    {
+      "qid": "r1q2",
+      "topic": "Figurative Language",
+      "strand": "Narrative",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 5,
+      "flagged": false
+    },
+    {
+      "qid": "r1q3",
+      "topic": "Character and Theme",
+      "strand": "Narrative",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 7,
+      "flagged": false
+    },
+    {
+      "qid": "r1q4",
+      "topic": "Vocabulary in Context",
+      "strand": "Narrative",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 8,
+      "flagged": false
+    },
+    {
+      "qid": "r1q5",
+      "topic": "Inference",
+      "strand": "Narrative",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 17,
+      "flagged": false
+    },
+    {
+      "qid": "r1q6",
+      "topic": "Character and Theme",
+      "strand": "Narrative",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 13,
+      "flagged": false
+    },
+    {
+      "qid": "r12q1",
+      "topic": "Main Idea",
+      "strand": "Informational & Persuasive",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 117,
+      "flagged": false
+    },
+    {
+      "qid": "r12q2",
+      "topic": "Inference",
+      "strand": "Informational & Persuasive",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 10,
+      "flagged": false
+    },
+    {
+      "qid": "r12q3",
+      "topic": "Inference",
+      "strand": "Informational & Persuasive",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 11,
+      "flagged": false
+    },
+    {
+      "qid": "r13q1",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 132,
+      "flagged": false
+    },
+    {
+      "qid": "r13q2",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 10,
+      "flagged": false
+    },
+    {
+      "qid": "r13q3",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 14,
+      "flagged": false
+    },
+    {
+      "qid": "r13q4",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 8,
+      "flagged": false
+    },
+    {
+      "qid": "r13q5",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 14,
+      "flagged": false
+    },
+    {
+      "qid": "r13q6",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 14,
+      "flagged": false
+    },
+    {
+      "qid": "r13q7",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 1,
+      "correct": false,
+      "timeSec": 9,
+      "flagged": false
+    },
+    {
+      "qid": "r13q8",
+      "topic": "Vocabulary in Context",
+      "strand": "Word Meaning in Context",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 7,
+      "flagged": false
+    },
+    {
+      "qid": "r5q1",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 0,
+      "correct": false,
+      "timeSec": 82,
+      "flagged": false
+    },
+    {
+      "qid": "r5q2",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 63,
+      "flagged": false
+    },
+    {
+      "qid": "r5q3",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 4,
+      "correct": true,
+      "timeSec": 96,
+      "flagged": false
+    },
+    {
+      "qid": "r5q4",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 28,
+      "flagged": false
+    },
+    {
+      "qid": "r5q5",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 41,
+      "flagged": false
+    },
+    {
+      "qid": "r5q6",
+      "topic": "Text Structure",
+      "strand": "Gapped Text",
+      "chosen": 3,
+      "correct": false,
+      "timeSec": 39,
+      "flagged": false
+    },
+    {
+      "qid": "r14q1",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 92,
+      "flagged": false
+    },
+    {
+      "qid": "r14q2",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 51,
+      "flagged": false
+    },
+    {
+      "qid": "r14q3",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 5,
+      "flagged": false
+    },
+    {
+      "qid": "r14q4",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 14,
+      "flagged": false
+    },
+    {
+      "qid": "r14q5",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 9,
+      "flagged": false
+    },
+    {
+      "qid": "r14q6",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 17,
+      "flagged": false
+    },
+    {
+      "qid": "r14q7",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 4,
+      "flagged": false
+    },
+    {
+      "qid": "r14q8",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 3,
+      "flagged": false
+    },
+    {
+      "qid": "r14q9",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 15,
+      "flagged": false
+    },
+    {
+      "qid": "r14q10",
+      "topic": "Comparing Texts",
+      "strand": "Comparing Texts",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 13,
+      "flagged": false
+    }
+  ]
+}
