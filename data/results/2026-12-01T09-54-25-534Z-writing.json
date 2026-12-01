@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-01T09-54-25-534Z-writing",
+  "subject": "writing",
+  "mode": "mock",
+  "promptId": "w4",
+  "title": "Every Student Should Learn to Swim",
+  "type": "Persuasive",
+  "nickname": "Potalien",
+  "startedAt": "2026-12-01T09:54:38.698Z",
+  "finishedAt": "2026-12-01T10:20:19.995Z",
+  "durationSec": 1541,
+  "limitSec": 1800,
+  "timeUp": false,
+  "text": "Why should students learn to swim? I strongly believe students should learn to swim beacuse it saves them in situations where they can sink, it helps them build muscle and also it helps blood flow through their body since of their constant moving. I support the idea that students should learn to swim.\n\n\nImagine your in a deep pool you don't know how to swim and your just there trying your best to breath through then water struggling, would you like that? For example from my personal experience I didn't know how to swim but gradually through days of swim school I learned how to swim, I could even float on my back incase I was getting tired and I needed to breath since I'm facing the sky. If these students learned to swim they would be confident to swim and that they could swim in any pool including the ocean. I think students strongly must learn how to swim.\n\n\nYou might be wondering why a kid in elementary school needs muscle here's why because they can defend their selfs and persue out of school sports dreams. For example imagine a bully walks up to you all tough and scary what do you do their too strong you can't defend yourself but if you gain muscles you might be able to defend yourself. If you like sports and have a goal to get better at it all sports definetly need to be strong so this swimming helps those dreams become true. I definetly think students should learn to swim.\n\n\nYour probably thinking how does blood flow help with anything but it really does. For example having the constant moing makes your blood flow all over your body, your heart increases rate and even in a cold pool your body becomes warm and having perfect blood flow helps your brain think more fluently. Doing swimming helps making you brain think faster and also have blood flow at the  same time. I Strongly believe that students definetly must have free swimming classes.\n\n\nI guarentee that students in primary schools must have free swimming classes as it helps confidence in the ocean, gaining muscles and having good blood flow. They should have it because of the suvival instincts every student must have in case of an emergency.\nI strongly believe primary school students must have free swimming school.\n\n\n\n\n",
+  "words": 395,
+  "rubric": {
+    "content": 2,
+    "form": 2,
+    "organising": 3,
+    "style": 2,
+    "sentences": 2,
+    "spelling": 2,
+    "punctuation": 2
+  },
+  "notes": "Write in letter form: start with \"Dear Councillors,\" and finish with \"Yours sincerely,\" and your name. Ask the council directly to fund free lessons. Argue for why the lessons should be FREE. For example, explain that some families can't afford lessons, so every child should get the same chance to be safe. Read your work aloud and put a full stop wherever you take a breath. Also check \"you're\" (you are) and \"they're\" (they are).",
+  "score": 15,
+  "total": 25,
+  "items": [],
+  "ai": {
+    "scores": {
+      "content": 2,
+      "form": 2,
+      "organising": 3,
+      "style": 2,
+      "sentences": 2,
+      "spelling": 2,
+      "punctuation": 2
+    },
+    "comments": {
+      "content": "You give three clear reasons (safety, muscles, blood flow), and your swim school story is a great real-life example. But the task asked you to persuade the council to offer FREE lessons, and you only mention \"free\" in the last two paragraphs. The bully idea also drifts away from the main point.",
+      "form": "You have a clear introduction, body paragraphs and a conclusion, and your opening question is a good hook. However, this was meant to be a letter, and there is no \"Dear Councillors\" greeting and no sign-off like \"Yours sincerely\".",
+      "organising": "Each paragraph sticks to one reason, which makes your argument easy to follow. You use devices like \"Imagine...\" and questions to the reader. But ending every paragraph with almost the same line (\"I definetly think students should learn to swim\") gets repetitive, and you rely a lot on \"For example\" to link ideas.",
+      "style": "Words like \"gradually\", \"fluently\" and \"I guarentee\" sound confident and persuasive. But \"strongly believe\" and \"definetly\" are used over and over, so try to find fresh words.",
+      "sentences": "You try longer sentences, which is good, but many run on without stopping, like \"what do you do their too strong you can't defend yourself\". Breaking these up would make your writing much clearer.",
+      "spelling": "There are quite a few errors: \"beacuse\", \"definetly\", \"guarentee\", \"suvival\", \"persue\" and \"selfs\". You also mix up \"your/you're\", \"their/they're\" and \"breath/breathe\".",
+      "punctuation": "Most sentences start with capitals and end with full stops. However, commas and question marks are often missing, \"you're\" needs an apostrophe, and \"I Strongly\" shouldn't have a capital S."
+    },
+    "strengths": [
+      "Your personal story about learning to float on your back at swim school makes your argument feel real and believable.",
+      "You open with a question, \"Why should students learn to swim?\", and talk directly to the reader with \"Imagine...\", which pulls them in.",
+      "Each body paragraph focuses on one clear reason, so your argument is well organised."
+    ],
+    "next_steps": [
+      "Write in letter form: start with \"Dear Councillors,\" and finish with \"Yours sincerely,\" and your name. Ask the council directly to fund free lessons.",
+      "Argue for why the lessons should be FREE. For example, explain that some families can't afford lessons, so every child should get the same chance to be safe.",
+      "Read your work aloud and put a full stop wherever you take a breath. Also check \"you're\" (you are) and \"they're\" (they are)."
+    ],
+    "better_sentence": {
+      "original": "Imagine your in a deep pool you don't know how to swim and your just there trying your best to breath through then water struggling, would you like that?",
+      "improved": "Imagine you're in a deep pool and you can't swim. You're struggling, gasping to breathe as the water splashes over your face. Would you want that to happen to you?",
+      "why": "Splitting the run-on into shorter sentences makes the scene feel more urgent, and fixing \"you're\" and \"breathe\" makes it correct."
+    },
+    "summary": "You have strong reasons and a great personal story, so turn it into a proper letter that asks the council for free lessons and fix your run-on sentences to really boost your score.",
+    "total": 15,
+    "model": "claude-opus-5-5",
+    "markedAt": "2026-12-01T10:20:44.418Z"
+  },
+  "markedBy": "ai"
+}
