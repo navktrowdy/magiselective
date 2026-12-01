@@ -1,0 +1,428 @@
+{
+  "id": "2026-12-01T09-03-24-571Z-thinking-mock",
+  "subject": "thinking",
+  "mode": "mock",
+  "topicLabel": "",
+  "nickname": "Potalien",
+  "startedAt": "2026-12-01T09:03:24.571Z",
+  "finishedAt": "2026-12-01T09:33:10.437Z",
+  "durationSec": 1786,
+  "limitSec": 2400,
+  "timeUp": false,
+  "score": 31,
+  "total": 40,
+  "byStrand": {
+    "Critical Thinking": {
+      "correct": 17,
+      "total": 23
+    },
+    "Problem Solving": {
+      "correct": 14,
+      "total": 17
+    }
+  },
+  "byTopic": {
+    "Matching Arguments": {
+      "correct": 3,
+      "total": 4
+    },
+    "Relevant Selection": {
+      "correct": 3,
+      "total": 5
+    },
+    "Strengthening and Weakening": {
+      "correct": 4,
+      "total": 4
+    },
+    "Spatial Reasoning": {
+      "correct": 4,
+      "total": 4
+    },
+    "Identifying Similarities and Patterns": {
+      "correct": 3,
+      "total": 4
+    },
+    "Identifying Inferences and Assumptions": {
+      "correct": 4,
+      "total": 4
+    },
+    "Finding the Main Conclusion": {
+      "correct": 1,
+      "total": 3
+    },
+    "Finding Procedures": {
+      "correct": 4,
+      "total": 4
+    },
+    "Applying Principles": {
+      "correct": 2,
+      "total": 4
+    },
+    "Detecting Reasoning Error": {
+      "correct": 3,
+      "total": 4
+    }
+  },
+  "items": [
+    {
+      "qid": "t119",
+      "topic": "Matching Arguments",
+      "strand": "Critical Thinking",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 23,
+      "flagged": false
+    },
+    {
+      "qid": "t45",
+      "topic": "Relevant Selection",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 70,
+      "flagged": false
+    },
+    {
+      "qid": "t144",
+      "topic": "Strengthening and Weakening",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 43,
+      "flagged": false
+    },
+    {
+      "qid": "t26",
+      "topic": "Matching Arguments",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 29,
+      "flagged": false
+    },
+    {
+      "qid": "t57",
+      "topic": "Spatial Reasoning",
+      "strand": "Problem Solving",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 41,
+      "flagged": false
+    },
+    {
+      "qid": "t56",
+      "topic": "Spatial Reasoning",
+      "strand": "Problem Solving",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 39,
+      "flagged": false
+    },
+    {
+      "qid": "t63",
+      "topic": "Identifying Similarities and Patterns",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 85,
+      "flagged": false
+    },
+    {
+      "qid": "t59",
+      "topic": "Spatial Reasoning",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 54,
+      "flagged": false
+    },
+    {
+      "qid": "t11",
+      "topic": "Identifying Inferences and Assumptions",
+      "strand": "Critical Thinking",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 12,
+      "flagged": false
+    },
+    {
+      "qid": "t04",
+      "topic": "Finding the Main Conclusion",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 20,
+      "flagged": false
+    },
+    {
+      "qid": "t71",
+      "topic": "Identifying Inferences and Assumptions",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 8,
+      "flagged": false
+    },
+    {
+      "qid": "t118",
+      "topic": "Matching Arguments",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 40,
+      "flagged": false
+    },
+    {
+      "qid": "t147",
+      "topic": "Strengthening and Weakening",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 35,
+      "flagged": false
+    },
+    {
+      "qid": "g:thinking:cheapest:79595",
+      "topic": "Relevant Selection",
+      "strand": "Problem Solving",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 72,
+      "flagged": false
+    },
+    {
+      "qid": "t46",
+      "topic": "Relevant Selection",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": false,
+      "timeSec": 104,
+      "flagged": false
+    },
+    {
+      "qid": "t44",
+      "topic": "Finding Procedures",
+      "strand": "Problem Solving",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 36,
+      "flagged": false
+    },
+    {
+      "qid": "t154",
+      "topic": "Applying Principles",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": false,
+      "timeSec": 36,
+      "flagged": false
+    },
+    {
+      "qid": "t102",
+      "topic": "Finding the Main Conclusion",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": false,
+      "timeSec": 16,
+      "flagged": false
+    },
+    {
+      "qid": "t108",
+      "topic": "Identifying Inferences and Assumptions",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 9,
+      "flagged": false
+    },
+    {
+      "qid": "g:thinking:quiltGrid:44922",
+      "topic": "Identifying Similarities and Patterns",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 279,
+      "flagged": false
+    },
+    {
+      "qid": "t125",
+      "topic": "Finding Procedures",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 50,
+      "flagged": false
+    },
+    {
+      "qid": "t54",
+      "topic": "Identifying Similarities and Patterns",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": false,
+      "timeSec": 22,
+      "flagged": false
+    },
+    {
+      "qid": "t134",
+      "topic": "Detecting Reasoning Error",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 24,
+      "flagged": false
+    },
+    {
+      "qid": "t25",
+      "topic": "Matching Arguments",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": false,
+      "timeSec": 95,
+      "flagged": false
+    },
+    {
+      "qid": "t58",
+      "topic": "Spatial Reasoning",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 10,
+      "flagged": false
+    },
+    {
+      "qid": "t121",
+      "topic": "Applying Principles",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 33,
+      "flagged": false
+    },
+    {
+      "qid": "t13",
+      "topic": "Strengthening and Weakening",
+      "strand": "Critical Thinking",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 22,
+      "flagged": false
+    },
+    {
+      "qid": "t65",
+      "topic": "Identifying Similarities and Patterns",
+      "strand": "Problem Solving",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 21,
+      "flagged": false
+    },
+    {
+      "qid": "t31",
+      "topic": "Applying Principles",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 27,
+      "flagged": false
+    },
+    {
+      "qid": "t138",
+      "topic": "Detecting Reasoning Error",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 48,
+      "flagged": false
+    },
+    {
+      "qid": "t115",
+      "topic": "Detecting Reasoning Error",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 21,
+      "flagged": false
+    },
+    {
+      "qid": "t42",
+      "topic": "Finding Procedures",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 42,
+      "flagged": false
+    },
+    {
+      "qid": "t104",
+      "topic": "Finding the Main Conclusion",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": false,
+      "timeSec": 23,
+      "flagged": false
+    },
+    {
+      "qid": "t155",
+      "topic": "Applying Principles",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 22,
+      "flagged": false
+    },
+    {
+      "qid": "t128",
+      "topic": "Relevant Selection",
+      "strand": "Problem Solving",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 58,
+      "flagged": false
+    },
+    {
+      "qid": "t114",
+      "topic": "Detecting Reasoning Error",
+      "strand": "Critical Thinking",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 15,
+      "flagged": false
+    },
+    {
+      "qid": "t106",
+      "topic": "Identifying Inferences and Assumptions",
+      "strand": "Critical Thinking",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 68,
+      "flagged": false
+    },
+    {
+      "qid": "g:thinking:lcmday:16838",
+      "topic": "Finding Procedures",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 19,
+      "flagged": false
+    },
+    {
+      "qid": "t48",
+      "topic": "Relevant Selection",
+      "strand": "Problem Solving",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 89,
+      "flagged": false
+    },
+    {
+      "qid": "t14",
+      "topic": "Strengthening and Weakening",
+      "strand": "Critical Thinking",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 29,
+      "flagged": false
+    }
+  ]
+}
