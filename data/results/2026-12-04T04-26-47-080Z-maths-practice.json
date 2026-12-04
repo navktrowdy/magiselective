@@ -1,0 +1,203 @@
+{
+  "id": "2026-12-04T04-26-47-080Z-maths-practice",
+  "subject": "maths",
+  "mode": "practice",
+  "topicLabel": "Mistakes re-try",
+  "nickname": "Potalien",
+  "startedAt": "2026-12-04T04:26:47.080Z",
+  "finishedAt": "2026-12-04T04:49:27.145Z",
+  "durationSec": 1360,
+  "limitSec": null,
+  "timeUp": false,
+  "score": 8,
+  "total": 15,
+  "byStrand": {
+    "Measurement and Geometry": {
+      "correct": 2,
+      "total": 7
+    },
+    "Statistics and Probability": {
+      "correct": 1,
+      "total": 1
+    },
+    "Problem Solving": {
+      "correct": 2,
+      "total": 4
+    },
+    "Number and Algebra": {
+      "correct": 3,
+      "total": 3
+    }
+  },
+  "byTopic": {
+    "Area": {
+      "correct": 1,
+      "total": 2
+    },
+    "Probability": {
+      "correct": 1,
+      "total": 1
+    },
+    "Problem Solving": {
+      "correct": 2,
+      "total": 4
+    },
+    "Fractions": {
+      "correct": 2,
+      "total": 2
+    },
+    "2D Space": {
+      "correct": 0,
+      "total": 2
+    },
+    "Mass": {
+      "correct": 0,
+      "total": 1
+    },
+    "Perimeter": {
+      "correct": 1,
+      "total": 2
+    },
+    "Multiplication and Division": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "items": [
+    {
+      "qid": "g:maths:pinwheel:5",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": 4,
+      "correct": false,
+      "timeSec": 39,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:lshape:2",
+      "topic": "Area",
+      "strand": "Measurement and Geometry",
+      "chosen": 0,
+      "correct": true,
+      "timeSec": 788,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:probnot:2",
+      "topic": "Probability",
+      "strand": "Statistics and Probability",
+      "chosen": 1,
+      "correct": true,
+      "timeSec": 62,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:legs:4",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 5,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:fracwhole:6",
+      "topic": "Fractions",
+      "strand": "Number and Algebra",
+      "chosen": 4,
+      "correct": true,
+      "timeSec": 73,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:compassWalk:2",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 3,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:containerMass:5",
+      "topic": "Mass",
+      "strand": "Measurement and Geometry",
+      "chosen": 4,
+      "correct": false,
+      "timeSec": 38,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:legs:3",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 58,
+      "flagged": false
+    },
+    {
+      "qid": "m26",
+      "topic": "Perimeter",
+      "strand": "Measurement and Geometry",
+      "chosen": 4,
+      "correct": false,
+      "timeSec": 17,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:halfChain:3",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": false,
+      "timeSec": 11,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:fracChain:3",
+      "topic": "Fractions",
+      "strand": "Number and Algebra",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 45,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:perarea:5",
+      "topic": "Perimeter",
+      "strand": "Measurement and Geometry",
+      "chosen": 2,
+      "correct": true,
+      "timeSec": 143,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:ratioClass:6",
+      "topic": "Problem Solving",
+      "strand": "Problem Solving",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 35,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:remrev:2",
+      "topic": "Multiplication and Division",
+      "strand": "Number and Algebra",
+      "chosen": 3,
+      "correct": true,
+      "timeSec": 15,
+      "flagged": false
+    },
+    {
+      "qid": "g:maths:symFill:3",
+      "topic": "2D Space",
+      "strand": "Measurement and Geometry",
+      "chosen": 2,
+      "correct": false,
+      "timeSec": 4,
+      "flagged": false
+    }
+  ]
+}
