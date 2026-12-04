@@ -11,9 +11,10 @@
     "roundglasses",
     "helmet",
     "farm",
-    "mars"
+    "mars",
+    "nebula"
   ],
-  "spent": 2160,
+  "spent": 2660,
   "seenBadges": [
     "liftoff",
     "explorer",
@@ -30,7 +31,7 @@
   "seenStage": 4,
   "pet": {
     "equipped": {
-      "bg": "mars",
+      "bg": "nebula",
       "head": "crown",
       "face": "starglasses",
       "neck": "cape"
@@ -38,7 +39,7 @@
     "species": "spudnik",
     "name": "King Chips 👑🍟"
   },
-  "updatedAt": "2026-11-29T09:27:09.080Z",
+  "updatedAt": "2026-12-04T02:46:24.752Z",
   "theme": "cosmic",
   "reported": []
 }
